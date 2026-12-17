@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#64b8e8">
+  <title>Mi Cumpleaños - Valentina</title>
+  <meta name="description" content="¡Estoy muy emocionada porque voy a cumplir mi primer añito!">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Mi Cumpleaños - Valentina">
+  <meta property="og:description" content="¡Estoy muy emocionada porque voy a cumplir mi primer añito! Ven a celebrar.">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/assets/img/valentina1.jpg">
+  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="music-bar" id="musicBar">
+    <button class="m-btn" id="plPlay" aria-label="Reproducir o pausar música">▶</button>
+    <div class="m-meta">
+      <span class="m-title" id="plTitle">Bartolito el Gallo</span>
+      <span class="m-status" id="plSub">Toca o desliza para escuchar</span>
+    </div>
+    <button class="m-mute" id="plMute" aria-label="Silenciar o activar audio">🔊</button>
+  </header>
+
+  <div class="notice" id="audioNotice" hidden></div>
+
+  <main class="inv-wrap" id="invScroll">
+    <div class="inv-card">
+
+      <!-- 1. PORTADA CON LOS 6 ESPACIOS DE PERSONAJES -->
+      <section class="hero-sec">
+        <div class="cloud c-a"></div>
+        <div class="cloud c-b"></div>
+        <div class="cloud c-c"></div>
+
+        <h1 class="script-title">Mi cumpleaños</h1>
+        <div class="ribbon">
+          <span id="heroName">VALENTINA</span>
+        </div>
+
+        <div class="hill-back"></div>
+        <div class="hill-front"></div>
+
+        <div class="tree-box" id="artTree"></div>
+        <div class="barn-box" id="artBarn"></div>
+
+        <div class="date-pill" id="heroDate">19 de Diciembre</div>
+        <div class="time-pill" id="heroTime">3:30 pm</div>
+
+        <div class="hero-animals">
+          <!-- 1) Caballo -->
+          <div class="anim-slot slot-caballo" id="slotCaballo"></div>
+          <!-- 2) Chanchita -->
+          <div class="anim-slot slot-chanchita" id="slotChanchita"></div>
+          <!-- 3) Bartolito (en vez del pollito de los 3 de adelante) -->
+          <div class="anim-slot slot-bartolito" id="slotBartolito"></div>
+          <!-- 4) Periquito -->
+          <div class="anim-slot slot-periquito" id="slotPeriquito"></div>
+          <!-- 5) La vaca Lola -->
+          <div class="anim-slot slot-vaca" id="slotVacaLola"></div>
+          <!-- 6) Patito -->
+          <div class="anim-slot slot-patito" id="slotPatito"></div>
+        </div>
+
+        <div class="picket-fence"></div>
+      </section>
+
+      <!-- 2. FOTOS DE VALENTINA + CONTADOR REGRESIVO JUNTO A SU FOTO + MENSAJE -->
+      <section class="photo-msg-sec">
+        <div class="cloud c-d"></div>
+        <div class="cloud c-e"></div>
+
+        <div class="photo-cd-row">
+          <div class="main-photo-frame">
+            <img id="mainPhoto" src="assets/img/valentina1.jpg" alt="Valentina">
+          </div>
+
+          <aside class="side-countdown" aria-label="Cuenta regresiva">
+            <p class="side-cd-title">¡Falta poco!</p>
+            <div class="cd-stack">
+              <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">dias</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">hrs</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">min</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">seg</span></div>
+            </div>
+            <p class="cd-status" id="cdStatus"></p>
+          </aside>
+        </div>
+
+        <div class="hanging-fence"></div>
+
+        <div class="greeting-box">
+          <p class="hola-line">
+            ¡Hola! <span id="miniPig"></span> <span id="miniSun"></span>
+          </p>
+          <div id="customMsg" class="msg-lines">
+            <p>Estoy muy emocionada porque <strong>¡voy a cumplir MI PRIMER AÑITO!</strong></p>
+            <p>Y quiero celebrar este día tan especial contigo, así que ven a jugar y divertimos.</p>
+          </div>
+        </div>
+
+        <div class="extra-photos-wrap">
+          <p class="extra-photos-label">Más fotitos de <span id="galleryName">Valentina</span> 📸</p>
+          <div class="extra-photos-track" id="extraPhotosTrack"></div>
+        </div>
+      </section>
+
+      <!-- 3. UBICACIÓN ("¿DÓNDE?") -->
+      <section class="where-sec">
+        <div class="cloud c-f"></div>
+
+        <div class="where-top">
+          <div class="where-text">
+            <h2 class="script-sub">¿Dónde?</h2>
+            <p class="addr-text" id="addrText">Salón calle hernandez #130, frente a la iglesia San Juan</p>
+          </div>
+          <div class="barn-where" id="artBarnWhere"></div>
+        </div>
+
+        <a class="btn-llegar" id="mapBtn" href="#" target="_blank" rel="noopener noreferrer">
+          Ver cómo llegar
+        </a>
+
+        <div class="picket-fence mid-fence"></div>
+      </section>
+
+      <!-- 4. REGALITO CON BARTOLITO + UNA SOLA IMAGEN FINAL DE PERSONAJES -->
+      <section class="gift-cd-sec">
+        <h2 class="script-sub gift-title">¿Un regalito?</h2>
+
+        <div class="gift-row">
+          <div class="gift-bart" id="giftBartolito"></div>
+          <p class="gift-copy" id="giftCopy">
+            Si quieres consentir-meeee no olvides traerme un regalito
+          </p>
+        </div>
+
+        <div class="final-group-box" id="finalGroupBox"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <audio id="bgAudio" preload="auto"></audio>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
